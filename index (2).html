@@ -1,0 +1,1524 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fikih Ceria - MI Al-Hidayah Cokroaminoto</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts (Fredoka & Inter) -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Canvas Confetti Library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            green: '#10b981',
+                            darkgreen: '#047857',
+                            yellow: '#fbbf24',
+                            orange: '#f97316',
+                            pink: '#ec4899',
+                            blue: '#0ea5e9',
+                            purple: '#8b5cf6',
+                            bg: '#f0fdf4'
+                        }
+                    },
+                    fontFamily: {
+                        fredoka: ['Fredoka', 'sans-serif'],
+                        sans: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0fdf4;
+            background-image: radial-gradient(#bbf7d0 1.5px, transparent 1.5px);
+            background-size: 24px 24px;
+        }
+        h1, h2, h3, h4, .font-fun {
+            font-family: 'Fredoka', cursive;
+        }
+        .bounce-hover:hover {
+            transform: translateY(-4px) scale(1.02);
+            transition: all 0.2s ease;
+        }
+        .tab-btn.active {
+            background-color: #047857;
+            color: white;
+            box-shadow: 0 4px 14px 0 rgba(4, 120, 87, 0.39);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e2e8f0;
+            border-radius: 8px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #10b981;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col justify-between selection:bg-emerald-200">
+
+    <!-- HEADER NAVBAR -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur shadow-md border-b-4 border-emerald-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-3">
+                
+                <!-- Logo & Brand -->
+                <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('beranda')">
+                    <div class="w-12 h-12 bg-emerald-500 rounded-2xl flex items-center justify-center text-white text-2xl font-bold shadow-lg transform rotate-3">
+                        <i class="fa-solid fa-kaaba"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl md:text-2xl font-bold text-emerald-800 tracking-wide flex items-center gap-2">
+                            Fikih Ceria <span class="text-xs px-2 py-0.5 bg-yellow-300 text-yellow-900 rounded-full font-sans font-semibold">Kurikulum Cinta 2026/2027</span>
+                        </h1>
+                        <p class="text-xs text-slate-500 font-medium">MI Al-Hidayah Cokroaminoto • Kelas 4</p>
+                    </div>
+                </div>
+
+                <!-- Star Score Badge -->
+                <div class="flex items-center gap-4 bg-emerald-50 px-4 py-2 rounded-2xl border border-emerald-200 shadow-sm">
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-star text-yellow-400 text-xl animate-bounce"></i>
+                        <span id="star-count" class="font-fun font-bold text-lg text-emerald-900">0 Bintang</span>
+                    </div>
+                    <div class="h-6 w-px bg-emerald-200"></div>
+                    <div class="flex items-center gap-1 text-xs text-emerald-700 font-semibold">
+                        <i class="fa-solid fa-heart text-pink-500"></i> Belajar Dengan Cinta
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation Bar Tabs -->
+            <nav class="mt-3 flex overflow-x-auto pb-1 gap-2 no-scrollbar scroll-smooth">
+                <button onclick="switchTab('beranda')" id="nav-beranda" class="tab-btn active px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-all duration-200 flex items-center gap-2">
+                    <i class="fa-solid fa-house"></i> Beranda
+                </button>
+                <button onclick="switchTab('bab1')" id="nav-bab1" class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-700 hover:bg-emerald-50 border border-slate-200 whitespace-nowrap transition-all duration-200 flex items-center gap-2">
+                    <i class="fa-solid fa-scissors text-emerald-600"></i> BAB 1: Khitan
+                </button>
+                <button onclick="switchTab('bab2')" id="nav-bab2" class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-700 hover:bg-emerald-50 border border-slate-200 whitespace-nowrap transition-all duration-200 flex items-center gap-2">
+                    <i class="fa-solid fa-child text-blue-500"></i> BAB 2: Tanda Baligh
+                </button>
+                <button onclick="switchTab('bab3')" id="nav-bab3" class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-700 hover:bg-emerald-50 border border-slate-200 whitespace-nowrap transition-all duration-200 flex items-center gap-2">
+                    <i class="fa-solid fa-droplet text-pink-500"></i> BAB 3: Bersuci Haidh
+                </button>
+                <button onclick="switchTab('bab4')" id="nav-bab4" class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-700 hover:bg-emerald-50 border border-slate-200 whitespace-nowrap transition-all duration-200 flex items-center gap-2">
+                    <i class="fa-solid fa-moon text-purple-500"></i> BAB 4: Ihtilam
+                </button>
+                <button onclick="switchTab('kuis')" id="nav-kuis" class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold bg-yellow-400 text-yellow-950 hover:bg-yellow-300 whitespace-nowrap transition-all duration-200 flex items-center gap-2 shadow-sm font-fun">
+                    <i class="fa-solid fa-gamepad text-yellow-900"></i> Kuis Interaktif
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-grow">
+
+        <!-- TAB 0: BERANDA / HOME -->
+        <section id="tab-beranda" class="space-y-8 transition-opacity duration-300">
+            <!-- Hero Banner -->
+            <div class="bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-600 rounded-3xl p-6 sm:p-10 text-white shadow-xl relative overflow-hidden">
+                <div class="absolute -right-10 -bottom-10 opacity-20 text-9xl">
+                    <i class="fa-solid fa-mosque"></i>
+                </div>
+                <div class="relative z-10 max-w-2xl space-y-4">
+                    <span class="bg-white/20 backdrop-blur px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider text-yellow-200">
+                        Assalamu'alaikum Anak Sholeh & Sholehah! 👋
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold leading-tight">
+                        Selamat Datang di Petualangan Fikih Ceria! 🌟
+                    </h2>
+                    <p class="text-emerald-50 text-base leading-relaxed">
+                        Di sini kita belajar hukum Islam tentang bersuci dan tumbuh dewasa dengan rasa cinta kepada Allah SWT, diri sendiri, dan kebersihan. Mari belajar sambil bermain dengan riang gembira!
+                    </p>
+                    <div class="pt-2 flex flex-wrap gap-3">
+                        <button onclick="switchTab('bab1')" class="bg-yellow-400 hover:bg-yellow-300 text-yellow-950 font-bold px-6 py-3 rounded-2xl shadow-lg transition transform active:scale-95 flex items-center gap-2 font-fun">
+                            Mulai Belajar Bab 1 <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                        <button onclick="switchTab('kuis')" class="bg-white/20 hover:bg-white/30 text-white border border-white/40 font-bold px-6 py-3 rounded-2xl transition flex items-center gap-2 font-fun">
+                            Uji Kemampuan (Kuis) <i class="fa-solid fa-trophy"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Visi Kurikulum Cinta & Profile Card -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-3xl shadow-md border-2 border-emerald-100 flex items-start gap-4">
+                    <div class="w-12 h-12 bg-pink-100 rounded-2xl flex items-center justify-center text-pink-600 text-2xl shrink-0">
+                        <i class="fa-solid fa-heart"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-fun text-lg font-bold text-slate-800">Cinta Allah & Kebersihan</h3>
+                        <p class="text-xs text-slate-600 mt-1">Bersuci bukan sekadar aturan, tapi wujud rasa cinta kita dalam menjaga tubuh suci untuk beribadah.</p>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-3xl shadow-md border-2 border-emerald-100 flex items-start gap-4">
+                    <div class="w-12 h-12 bg-blue-100 rounded-2xl flex items-center justify-center text-blue-600 text-2xl shrink-0">
+                        <i class="fa-solid fa-seedling"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-fun text-lg font-bold text-slate-800">Tumbuh Dewasa Sehat</h3>
+                        <p class="text-xs text-slate-600 mt-1">Memahami tanda baligh dengan tenang, percaya diri, dan penuh rasa syukur atas karunia tumbuh kembang.</p>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-3xl shadow-md border-2 border-emerald-100 flex items-start gap-4">
+                    <div class="w-12 h-12 bg-purple-100 rounded-2xl flex items-center justify-center text-purple-600 text-2xl shrink-0">
+                        <i class="fa-solid fa-school"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-fun text-lg font-bold text-slate-800">MI Al-Hidayah Cokroaminoto</h3>
+                        <p class="text-xs text-slate-600 mt-1">Disusun khusus untuk materi Fikih Kelas 4 SD/MI Tahun Ajaran 2026/2027.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modul Grid -->
+            <div>
+                <h3 class="font-fun text-2xl font-bold text-emerald-900 mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-book-open text-emerald-600"></i> Pilih Modul Belajar
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Bab 1 Card -->
+                    <div onclick="switchTab('bab1')" class="bg-white p-6 rounded-3xl shadow-md border-2 border-emerald-200 bounce-hover cursor-pointer group flex flex-col justify-between">
+                        <div>
+                            <div class="w-14 h-14 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center text-2xl font-bold mb-4 group-hover:bg-emerald-600 group-hover:text-white transition">
+                                <i class="fa-solid fa-scissors"></i>
+                            </div>
+                            <span class="text-xs font-bold text-emerald-600 uppercase tracking-wide">BAB 1</span>
+                            <h4 class="font-fun text-xl font-bold text-slate-800 mt-1">Khitan</h4>
+                            <p class="text-xs text-slate-500 mt-2">Pengertian, sejarah Nabi Ibrahim AS, hukum, waktu pelaksanaan, dan manfaatnya.</p>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-slate-100 flex justify-between items-center text-emerald-600 font-semibold text-xs">
+                            <span>Pelajari Bab Ini</span>
+                            <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition"></i>
+                        </div>
+                    </div>
+
+                    <!-- Bab 2 Card -->
+                    <div onclick="switchTab('bab2')" class="bg-white p-6 rounded-3xl shadow-md border-2 border-blue-200 bounce-hover cursor-pointer group flex flex-col justify-between">
+                        <div>
+                            <div class="w-14 h-14 bg-blue-100 text-blue-600 rounded-2xl flex items-center justify-center text-2xl font-bold mb-4 group-hover:bg-blue-600 group-hover:text-white transition">
+                                <i class="fa-solid fa-child"></i>
+                            </div>
+                            <span class="text-xs font-bold text-blue-600 uppercase tracking-wide">BAB 2</span>
+                            <h4 class="font-fun text-xl font-bold text-slate-800 mt-1">Tanda-tanda Baligh</h4>
+                            <p class="text-xs text-slate-500 mt-2">Mengenal tanda baligh laki-laki & perempuan serta kewajiban ibadahnya.</p>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-slate-100 flex justify-between items-center text-blue-600 font-semibold text-xs">
+                            <span>Pelajari Bab Ini</span>
+                            <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition"></i>
+                        </div>
+                    </div>
+
+                    <!-- Bab 3 Card -->
+                    <div onclick="switchTab('bab3')" class="bg-white p-6 rounded-3xl shadow-md border-2 border-pink-200 bounce-hover cursor-pointer group flex flex-col justify-between">
+                        <div>
+                            <div class="w-14 h-14 bg-pink-100 text-pink-600 rounded-2xl flex items-center justify-center text-2xl font-bold mb-4 group-hover:bg-pink-600 group-hover:text-white transition">
+                                <i class="fa-solid fa-droplet"></i>
+                            </div>
+                            <span class="text-xs font-bold text-pink-600 uppercase tracking-wide">BAB 3</span>
+                            <h4 class="font-fun text-xl font-bold text-slate-800 mt-1">Bersuci Dari Haidh</h4>
+                            <p class="text-xs text-slate-500 mt-2">Pengertian haidh, batas waktu, larangan, dan tata cara mandi wajib.</p>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-slate-100 flex justify-between items-center text-pink-600 font-semibold text-xs">
+                            <span>Pelajari Bab Ini</span>
+                            <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition"></i>
+                        </div>
+                    </div>
+
+                    <!-- Bab 4 Card -->
+                    <div onclick="switchTab('bab4')" class="bg-white p-6 rounded-3xl shadow-md border-2 border-purple-200 bounce-hover cursor-pointer group flex flex-col justify-between">
+                        <div>
+                            <div class="w-14 h-14 bg-purple-100 text-purple-600 rounded-2xl flex items-center justify-center text-2xl font-bold mb-4 group-hover:bg-purple-600 group-hover:text-white transition">
+                                <i class="fa-solid fa-moon"></i>
+                            </div>
+                            <span class="text-xs font-bold text-purple-600 uppercase tracking-wide">BAB 4</span>
+                            <h4 class="font-fun text-xl font-bold text-slate-800 mt-1">Ihtilam (Mimpi Basah)</h4>
+                            <p class="text-xs text-slate-500 mt-2">Memahami ihtilam, hal yang dilarang, dan cara mensucikan diri kembali.</p>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-slate-100 flex justify-between items-center text-purple-600 font-semibold text-xs">
+                            <span>Pelajari Bab Ini</span>
+                            <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 1: BAB 1 KHITAN -->
+        <section id="tab-bab1" class="hidden space-y-6">
+            <div class="bg-emerald-50 border-2 border-emerald-200 rounded-3xl p-6 flex flex-col md:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-4">
+                    <div class="w-16 h-16 bg-emerald-500 text-white rounded-2xl flex items-center justify-center text-3xl font-bold shadow-lg">
+                        <i class="fa-solid fa-scissors"></i>
+                    </div>
+                    <div>
+                        <span class="bg-emerald-200 text-emerald-800 font-bold px-3 py-1 rounded-full text-xs">MODUL BELAJAR BAB 1</span>
+                        <h2 class="text-2xl md:text-3xl font-bold text-emerald-900 mt-1">Khitan (Sunat)</h2>
+                        <p class="text-xs text-slate-600">Menjaga Kebersihan Tubuh sebagai Wujud Cinta Ketaatan kepada Allah SWT</p>
+                    </div>
+                </div>
+                <button onclick="markModuleComplete('bab1')" id="btn-complete-bab1" class="bg-emerald-600 hover:bg-emerald-700 text-white font-fun px-5 py-2.5 rounded-2xl shadow transition flex items-center gap-2 text-sm">
+                    <i class="fa-solid fa-check-circle"></i> Tandai Selesai & Ambil 25 Bintang
+                </button>
+            </div>
+
+            <!-- Grid Content Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- 1. Pengertian Khitan -->
+                <div class="bg-white rounded-3xl p-6 shadow-md border border-slate-100 space-y-3">
+                    <div class="flex items-center gap-3 text-emerald-700">
+                        <span class="w-8 h-8 rounded-xl bg-emerald-100 flex items-center justify-center font-bold text-sm">1</span>
+                        <h3 class="font-fun text-xl font-bold">Apa Itu Khitan? (Pengertian)</h3>
+                    </div>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Secara bahasa, **Khitan** artinya memotong. Menurut istilah Fikih, khitan adalah <strong>memotong kulit pembalut (kulup)</strong> yang menutup ujung kemaluan anak laki-laki.
+                    </p>
+                    <div class="bg-emerald-50 p-4 rounded-2xl border border-emerald-100 text-xs text-emerald-800">
+                        <i class="fa-solid fa-lightbulb text-yellow-500 mr-1"></i> <strong>Tujuannya:</strong> Agar sisa kotoran air seni (kencing) tidak menempel dan tergenang di kulup, sehingga ibadah shalat kita menjadi bersih dan sah!
+                    </div>
+                </div>
+
+                <!-- 2. Sejarah Khitan -->
+                <div class="bg-white rounded-3xl p-6 shadow-md border border-slate-100 space-y-3">
+                    <div class="flex items-center gap-3 text-emerald-700">
+                        <span class="w-8 h-8 rounded-xl bg-emerald-100 flex items-center justify-center font-bold text-sm">2</span>
+                        <h3 class="font-fun text-xl font-bold">Sejarah Khitan Pertama Kali</h3>
+                    </div>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Syariat khitan pertama kali diperintahkan oleh Allah SWT kepada <strong>Nabi Ibrahim A.S.</strong> ketika beliau berusia 80 tahun. 
+                    </p>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Nabi Ibrahim A.S. melaksanakannya dengan penuh rasa taat dan cinta kepada Allah. Syariat ini kemudian dilanjutkan oleh Nabi Muhammad SAW dan seluruh umat Islam hingga sekarang.
+                    </p>
+                </div>
+
+                <!-- 3. Hukum Khitan -->
+                <div class="bg-white rounded-3xl p-6 shadow-md border border-slate-100 space-y-3">
+                    <div class="flex items-center gap-3 text-emerald-700">
+                        <span class="w-8 h-8 rounded-xl bg-emerald-100 flex items-center justify-center font-bold text-sm">3</span>
+                        <h3 class="font-fun text-xl font-bold">Hukum Berkhitan dalam Islam</h3>
+                    </div>
+                    <ul class="space-y-2 text-sm text-slate-600">
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-circle-check text-emerald-500 mt-1"></i>
+                            <span><strong>Laki-laki:</strong> Hukumnya <strong>WAJIB</strong> karena berkaitan dengan keabsahan bersuci dari najis saat shalat.</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-circle-check text-emerald-500 mt-1"></i>
+                            <span><strong>Perempuan:</strong> Hukumnya sebagai bentuk kemuliaan (makrumah) dan menjaga kehormatan.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- 4. Waktu Pelaksanaan & Manfaat -->
+                <div class="bg-white rounded-3xl p-6 shadow-md border border-slate-100 space-y-3">
+                    <div class="flex items-center gap-3 text-emerald-700">
+                        <span class="w-8 h-8 rounded-xl bg-emerald-100 flex items-center justify-center font-bold text-sm">4</span>
+                        <h3 class="font-fun text-xl font-bold">Waktu Pelaksanaan & Manfaat</h3>
+                    </div>
+                    <div class="space-y-2 text-sm text-slate-600">
+                        <p><strong>Waktu Pelaksanaan:</strong> Sunnah dilaksanakan saat masih bayi/kecil, dan <strong>Wajib</strong> ketika sudah memasuki usia baligh.</p>
+                        <div class="bg-yellow-50 p-3 rounded-2xl border border-yellow-200 text-xs text-yellow-900">
+                            <strong>Manfaat Utama Khitan:</strong>
+                            <ul class="list-disc list-inside mt-1 space-y-1">
+                                <li>Mencegah penumpukan kuman & bakteri berbahaya.</li>
+                                <li>Memudahkan bersuci setelah buang air kecil.</li>
+                                <li>Menghindari risiko infeksi saluran kemih.</li>
+                                <li>Meneladani sunnah para Nabi (Fitrah).</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: BAB 2 TANDA-TANDA BALIGH -->
+        <section id="tab-bab2" class="hidden space-y-6">
+            <div class="bg-blue-50 border-2 border-blue-200 rounded-3xl p-6 flex flex-col md:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-4">
+                    <div class="w-16 h-16 bg-blue-500 text-white rounded-2xl flex items-center justify-center text-3xl font-bold shadow-lg">
+                        <i class="fa-solid fa-child"></i>
+                    </div>
+                    <div>
+                        <span class="bg-blue-200 text-blue-800 font-bold px-3 py-1 rounded-full text-xs">MODUL BELAJAR BAB 2</span>
+                        <h2 class="text-2xl md:text-3xl font-bold text-blue-900 mt-1">Tanda-Tanda Baligh</h2>
+                        <p class="text-xs text-slate-600">Memahami Gerbang Kedewasaan dengan Rasa Bersyukur dan Bertanggung Jawab</p>
+                    </div>
+                </div>
+                <button onclick="markModuleComplete('bab2')" id="btn-complete-bab2" class="bg-blue-600 hover:bg-blue-700 text-white font-fun px-5 py-2.5 rounded-2xl shadow transition flex items-center gap-2 text-sm">
+                    <i class="fa-solid fa-check-circle"></i> Tandai Selesai & Ambil 25 Bintang
+                </button>
+            </div>
+
+            <!-- Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Pengertian Baligh -->
+                <div class="bg-white rounded-3xl p-6 shadow-md border border-slate-100 space-y-3 md:col-span-3">
+                    <h3 class="font-fun text-xl font-bold text-blue-800 flex items-center gap-2">
+                        <i class="fa-solid fa-book-reader"></i> Apa Artinya Baligh?
+                    </h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        <strong>Baligh</strong> berasal dari kata bahasa Arab yang artinya <em>sampai</em>. Seseorang dikatakan baligh apabila ia telah sampai pada usia dewasa. 
+                        Dalam Fikih, orang yang baligh disebut <strong>Mukallaf</strong>, yaitu orang yang sudah dibebani kewajiban melaksanakan aturan agama Islam secara penuh.
+                    </p>
+                </div>
+
+                <!-- Tanda Baligh Laki-laki -->
+                <div class="bg-white rounded-3xl p-6 shadow-md border-2 border-blue-100 space-y-4">
+                    <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-2xl flex items-center justify-center text-2xl font-bold">
+                        <i class="fa-solid fa-mars"></i>
+                    </div>
+                    <h3 class="font-fun text-lg font-bold text-slate-800">1. Bagi Anak Laki-Laki</h3>
+                    <p class="text-sm text-slate-600">
+                        Tanda utama baligh bagi anak laki-laki adalah mengalami <strong>Ihtilam (Mimpi Basah)</strong>. Biasanya terjadi mulai usia 9 tahun hingga 15 tahun.
+                    </p>
+                </div>
+
+                <!-- Tanda Baligh Perempuan -->
+                <div class="bg-white rounded-3xl p-6 shadow-md border-2 border-pink-100 space-y-4">
+                    <div class="w-12 h-12 bg-pink-100 text-pink-600 rounded-2xl flex items-center justify-center text-2xl font-bold">
+                        <i class="fa-solid fa-venus"></i>
+                    </div>
+                    <h3 class="font-fun text-lg font-bold text-slate-800">2. Bagi Anak Perempuan</h3>
+                    <p class="text-sm text-slate-600">
+                        Tanda utama baligh bagi anak perempuan adalah mengalami <strong>Haidh (Menstruasi)</strong>. Biasanya dimulai sejak usia minimal 9 tahun.
+                    </p>
+                </div>
+
+                <!-- Usia Minimal 15 Tahun -->
+                <div class="bg-white rounded-3xl p-6 shadow-md border-2 border-purple-100 space-y-4">
+                    <div class="w-12 h-12 bg-purple-100 text-purple-600 rounded-2xl flex items-center justify-center text-2xl font-bold">
+                        <i class="fa-solid fa-calendar-check"></i>
+                    </div>
+                    <h3 class="font-fun text-lg font-bold text-slate-800">3. Mencapai Usia 15 Tahun</h3>
+                    <p class="text-sm text-slate-600">
+                        Jika seorang anak laki-laki atau perempuan belum mengalami mimpi basah atau haidh, maka ia otomatis dianggap baligh saat berusia <strong>15 tahun (tahun Hijriyah)</strong>.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Kewajiban Setelah Baligh Card -->
+            <div class="bg-gradient-to-r from-blue-600 to-indigo-600 rounded-3xl p-6 text-white space-y-4 shadow-lg">
+                <h3 class="font-fun text-xl font-bold flex items-center gap-2">
+                    <i class="fa-solid fa-star text-yellow-300"></i> Kewajiban Penting Setelah Baligh (Mukallaf):
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 text-xs font-semibold">
+                    <div class="bg-white/10 backdrop-blur p-4 rounded-2xl border border-white/20 flex flex-col items-center text-center gap-2">
+                        <i class="fa-solid fa-person-praying text-2xl text-yellow-300"></i>
+                        <span>Wajib Shalat 5 Waktu Tepat Waktu</span>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur p-4 rounded-2xl border border-white/20 flex flex-col items-center text-center gap-2">
+                        <i class="fa-solid fa-moon text-2xl text-yellow-300"></i>
+                        <span>Wajib Berpuasa di Bulan Ramadhan</span>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur p-4 rounded-2xl border border-white/20 flex flex-col items-center text-center gap-2">
+                        <i class="fa-solid fa-shirt text-2xl text-yellow-300"></i>
+                        <span>Menutup Aurat dengan Rapi & Sopan</span>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur p-4 rounded-2xl border border-white/20 flex flex-col items-center text-center gap-2">
+                        <i class="fa-solid fa-book-quran text-2xl text-yellow-300"></i>
+                        <span>Bertanggung Jawab Atas Amalan Baik & Buruk</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: BAB 3 BERSUCI DARI HADAS BESAR (HAIDH) -->
+        <section id="tab-bab3" class="hidden space-y-6">
+            <div class="bg-pink-50 border-2 border-pink-200 rounded-3xl p-6 flex flex-col md:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-4">
+                    <div class="w-16 h-16 bg-pink-500 text-white rounded-2xl flex items-center justify-center text-3xl font-bold shadow-lg">
+                        <i class="fa-solid fa-droplet"></i>
+                    </div>
+                    <div>
+                        <span class="bg-pink-200 text-pink-800 font-bold px-3 py-1 rounded-full text-xs">MODUL BELAJAR BAB 3</span>
+                        <h2 class="text-2xl md:text-3xl font-bold text-pink-900 mt-1">Bersuci Dari Hadas Besar (Haidh)</h2>
+                        <p class="text-xs text-slate-600">Panduan Khusus Kebersihan & Kesucian Anak Perempuan</p>
+                    </div>
+                </div>
+                <button onclick="markModuleComplete('bab3')" id="btn-complete-bab3" class="bg-pink-600 hover:bg-pink-700 text-white font-fun px-5 py-2.5 rounded-2xl shadow transition flex items-center gap-2 text-sm">
+                    <i class="fa-solid fa-check-circle"></i> Tandai Selesai & Ambil 25 Bintang
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Pengertian & Batas Waktu -->
+                <div class="bg-white rounded-3xl p-6 shadow-md border border-slate-100 space-y-4">
+                    <h3 class="font-fun text-xl font-bold text-pink-700 flex items-center gap-2">
+                        <i class="fa-solid fa-circle-info"></i> Pengertian & Waktu Haidh
+                    </h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        <strong>Haidh (Menstruasi)</strong> adalah darah yang keluar dari rahim wanita secara alami pada waktu-waktu tertentu ketika sudah sehat dan baligh, bukan karena sakit atau melahirkan.
+                    </p>
+                    <div class="bg-pink-50 p-4 rounded-2xl border border-pink-100 space-y-2 text-xs text-pink-950">
+                        <h4 class="font-bold flex items-center gap-1"><i class="fa-solid fa-clock"></i> Batas Waktu Haidh dalam Fikih:</h4>
+                        <ul class="list-disc list-inside space-y-1">
+                            <li><strong>Paling Sedikit:</strong> 1 Hari 1 Malam (24 Jam).</li>
+                            <li><strong>Pada Umumnya:</strong> 6 sampai 7 Hari.</li>
+                            <li><strong>Paling Lama:</strong> 15 Hari 15 Malam.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Hal-hal yang dilarang saat Haidh -->
+                <div class="bg-white rounded-3xl p-6 shadow-md border border-slate-100 space-y-4">
+                    <h3 class="font-fun text-xl font-bold text-rose-700 flex items-center gap-2">
+                        <i class="fa-solid fa-ban"></i> Hal yang Dilarang Ketika Haidh
+                    </h3>
+                    <p class="text-xs text-slate-500">Saat haidh, perempuan sedang dalam keadaan hadas besar, sehingga dilarang melakukan:</p>
+                    <div class="grid grid-cols-2 gap-3 text-xs font-semibold">
+                        <div class="bg-rose-50 text-rose-800 p-3 rounded-xl flex items-center gap-2">
+                            <i class="fa-solid fa-xmark text-rose-600"></i> Melaksanakan Shalat
+                        </div>
+                        <div class="bg-rose-50 text-rose-800 p-3 rounded-xl flex items-center gap-2">
+                            <i class="fa-solid fa-xmark text-rose-600"></i> Berpuasa (Wajib diganti)
+                        </div>
+                        <div class="bg-rose-50 text-rose-800 p-3 rounded-xl flex items-center gap-2">
+                            <i class="fa-solid fa-xmark text-rose-600"></i> Memegang Mushaf Al-Qur'an
+                        </div>
+                        <div class="bg-rose-50 text-rose-800 p-3 rounded-xl flex items-center gap-2">
+                            <i class="fa-solid fa-xmark text-rose-600"></i> Tawaf di Ka'bah
+                        </div>
+                        <div class="bg-rose-50 text-rose-800 p-3 rounded-xl flex items-center gap-2 col-span-2">
+                            <i class="fa-solid fa-xmark text-rose-600"></i> Masuk & Berdiam diri di dalam Masjid
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Mandi Wajib Steps Simulator -->
+            <div class="bg-white rounded-3xl p-6 shadow-md border border-slate-100 space-y-4">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-2">
+                    <h3 class="font-fun text-xl font-bold text-slate-800 flex items-center gap-2">
+                        <i class="fa-solid fa-shower text-pink-500"></i> Tata Cara Bersuci Setelah Haidh (Mandi Wajib / Janabah)
+                    </h3>
+                    <span class="text-xs text-slate-400">Klik langkah untuk menyimak detail!</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-3">
+                    <button onclick="showBathStep(1)" id="bath-step-btn-1" class="bath-step-btn border-2 border-emerald-500 bg-emerald-50 text-emerald-900 p-3 rounded-2xl text-left transition font-fun text-sm flex flex-col justify-between h-28">
+                        <span class="text-xs font-bold text-emerald-600">Langkah 1</span>
+                        <span class="font-bold">Niat & Basmalah</span>
+                        <i class="fa-solid fa-circle-check text-emerald-500 self-end"></i>
+                    </button>
+                    <button onclick="showBathStep(2)" id="bath-step-btn-2" class="bath-step-btn border-2 border-slate-200 hover:border-emerald-300 p-3 rounded-2xl text-left transition font-fun text-sm flex flex-col justify-between h-28">
+                        <span class="text-xs font-bold text-slate-400">Langkah 2</span>
+                        <span class="font-bold">Cuci Tangan 3x</span>
+                        <i class="fa-solid fa-hand-sparkles text-slate-300 self-end"></i>
+                    </button>
+                    <button onclick="showBathStep(3)" id="bath-step-btn-3" class="bath-step-btn border-2 border-slate-200 hover:border-emerald-300 p-3 rounded-2xl text-left transition font-fun text-sm flex flex-col justify-between h-28">
+                        <span class="text-xs font-bold text-slate-400">Langkah 3</span>
+                        <span class="font-bold">Bersihkan Kemaluan</span>
+                        <i class="fa-solid fa-soap text-slate-300 self-end"></i>
+                    </button>
+                    <button onclick="showBathStep(4)" id="bath-step-btn-4" class="bath-step-btn border-2 border-slate-200 hover:border-emerald-300 p-3 rounded-2xl text-left transition font-fun text-sm flex flex-col justify-between h-28">
+                        <span class="text-xs font-bold text-slate-400">Langkah 4</span>
+                        <span class="font-bold">Wudhu Sempurna</span>
+                        <i class="fa-solid fa-water text-slate-300 self-end"></i>
+                    </button>
+                    <button onclick="showBathStep(5)" id="bath-step-btn-5" class="bath-step-btn border-2 border-slate-200 hover:border-emerald-300 p-3 rounded-2xl text-left transition font-fun text-sm flex flex-col justify-between h-28">
+                        <span class="text-xs font-bold text-slate-400">Langkah 5</span>
+                        <span class="font-bold">Guyur Seluruh Tubuh</span>
+                        <i class="fa-solid fa-shower text-slate-300 self-end"></i>
+                    </button>
+                </div>
+
+                <!-- Step detail explanation box -->
+                <div id="bath-step-box" class="bg-slate-50 border border-slate-200 p-4 rounded-2xl text-sm text-slate-700 leading-relaxed">
+                    <h4 id="bath-step-title" class="font-bold text-emerald-700 font-fun text-base">Langkah 1: Membaca Basmalah & Berniat</h4>
+                    <p id="bath-step-desc" class="mt-1">
+                        Berniat dalam hati untuk menghilangkan hadas besar karena Allah SWT. Lafazh niat: <em>"Nawaitul ghusla liraf'il hadatsil akbari 'an jami'il badani fardhan lillahi ta'ala."</em>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 4: BAB 4 IHTILAM -->
+        <section id="tab-bab4" class="hidden space-y-6">
+            <div class="bg-purple-50 border-2 border-purple-200 rounded-3xl p-6 flex flex-col md:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-4">
+                    <div class="w-16 h-16 bg-purple-500 text-white rounded-2xl flex items-center justify-center text-3xl font-bold shadow-lg">
+                        <i class="fa-solid fa-moon"></i>
+                    </div>
+                    <div>
+                        <span class="bg-purple-200 text-purple-800 font-bold px-3 py-1 rounded-full text-xs">MODUL BELAJAR BAB 4</span>
+                        <h2 class="text-2xl md:text-3xl font-bold text-purple-900 mt-1">Ihtilam (Mimpi Basah)</h2>
+                        <p class="text-xs text-slate-600">Panduan Tanda Baligh & Bersuci bagi Anak Laki-Laki</p>
+                    </div>
+                </div>
+                <button onclick="markModuleComplete('bab4')" id="btn-complete-bab4" class="bg-purple-600 hover:bg-purple-700 text-white font-fun px-5 py-2.5 rounded-2xl shadow transition flex items-center gap-2 text-sm">
+                    <i class="fa-solid fa-check-circle"></i> Tandai Selesai & Ambil 25 Bintang
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Pengertian Ihtilam -->
+                <div class="bg-white rounded-3xl p-6 shadow-md border border-slate-100 space-y-3">
+                    <h3 class="font-fun text-xl font-bold text-purple-800 flex items-center gap-2">
+                        <i class="fa-solid fa-cloud-moon"></i> Apa Itu Ihtilam?
+                    </h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        <strong>Ihtilam</strong> atau biasa dikenal sebagai <em>mimpi basah</em> adalah peristiwa keluarnya cairan mani dari kemaluan seseorang (terutama anak laki-laki) saat sedang tidur.
+                    </p>
+                    <div class="bg-purple-50 p-4 rounded-2xl border border-purple-100 text-xs text-purple-900 leading-relaxed">
+                        <i class="fa-solid fa-heart text-pink-500 mr-1"></i> <strong>Pesan Kurikulum Cinta:</strong> Jangan bingung atau takut! Ihtilam adalah hal yang sangat alami dan wajar sebagai tanda bahwa tubuhmu berkembang menjadi semakin dewasa dan sehat.
+                    </div>
+                </div>
+
+                <!-- Hal yang dilarang saat Ihtilam -->
+                <div class="bg-white rounded-3xl p-6 shadow-md border border-slate-100 space-y-3">
+                    <h3 class="font-fun text-xl font-bold text-purple-800 flex items-center gap-2">
+                        <i class="fa-solid fa-hand-dots"></i> Larangan Setelah Ihtilam (Sebelum Mandi Wajib)
+                    </h3>
+                    <p class="text-xs text-slate-500">Keluarnya mani menyebabkan seseorang dalam kondisi **Hadas Besar (Junub)**. Dilarang melakukan:</p>
+                    <ul class="space-y-2 text-xs font-semibold text-slate-700">
+                        <li class="bg-purple-50 p-2.5 rounded-xl flex items-center gap-2">
+                            <i class="fa-solid fa-xmark text-purple-600"></i> Melaksanakan Shalat Fardhu / Sunnah
+                        </li>
+                        <li class="bg-purple-50 p-2.5 rounded-xl flex items-center gap-2">
+                            <i class="fa-solid fa-xmark text-purple-600"></i> Menyentuh atau Membaca Al-Qur'an
+                        </li>
+                        <li class="bg-purple-50 p-2.5 rounded-xl flex items-center gap-2">
+                            <i class="fa-solid fa-xmark text-purple-600"></i> Tawaf di sekeliling Ka'bah
+                        </li>
+                        <li class="bg-purple-50 p-2.5 rounded-xl flex items-center gap-2">
+                            <i class="fa-solid fa-xmark text-purple-600"></i> Berdiam diri di dalam Masjid
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Cara Bersuci setelah Ihtilam Card -->
+            <div class="bg-white rounded-3xl p-6 shadow-md border border-slate-100 space-y-4">
+                <h3 class="font-fun text-xl font-bold text-slate-800 flex items-center gap-2">
+                    <i class="fa-solid fa-faucet-drip text-purple-600"></i> Tata Cara Bersuci Setelah Ihtilam
+                </h3>
+                <p class="text-sm text-slate-600">
+                    Satu-satunya cara untuk mensucikan diri kembali dari hadas besar akibat ihtilam adalah dengan **Mandi Wajib (Mandi Janabah)**.
+                </p>
+                <div class="bg-gradient-to-r from-purple-500 to-indigo-500 rounded-2xl p-5 text-white text-xs space-y-2">
+                    <p class="font-bold text-sm">Niat Mandi Wajib Setelah Ihtilam:</p>
+                    <div class="bg-white/20 p-3 rounded-xl font-mono text-center text-sm">
+                        "Nawaitul ghusla liraf'il hadatsil akbari minal janabati fardhan lillahi ta'ala"
+                    </div>
+                    <p class="text-purple-100 italic text-center">
+                        Artinya: "Aku berniat mandi untuk menghilangkan hadas besar dari janabah, fardhu karena Allah Ta'ala."
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 5: KUIS INTERAKTIF (PER-BAB & TINGKATAN LOTS, MOTS, HOTS) -->
+        <section id="tab-kuis" class="hidden space-y-6">
+            <div class="bg-yellow-400 border-2 border-yellow-500 rounded-3xl p-6 text-yellow-950 shadow-md space-y-4">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                    <div class="flex items-center gap-4">
+                        <div class="w-16 h-16 bg-yellow-900 text-yellow-300 rounded-2xl flex items-center justify-center text-3xl font-bold shadow-lg shrink-0">
+                            <i class="fa-solid fa-gamepad"></i>
+                        </div>
+                        <div>
+                            <span class="bg-yellow-200 text-yellow-900 font-bold px-3 py-1 rounded-full text-xs">UJI KEMAMPUAN FIKIH LENGKAP</span>
+                            <h2 class="text-2xl md:text-3xl font-bold font-fun mt-1">Kuis Interaktif 10 Soal per-BAB 🏆</h2>
+                            <p class="text-xs font-semibold text-yellow-900">Tersedia 40 Soal Pilihan (LOTS, MOTS & HOTS) untuk Menguji Pemahamanmu!</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <span id="quiz-progress-text" class="text-sm font-bold bg-white/50 px-3 py-1.5 rounded-xl border border-yellow-600">Soal 1 dari 10</span>
+                    </div>
+                </div>
+
+                <!-- Bab Selection Filter Pills -->
+                <div class="pt-2 border-t border-yellow-500/40 flex flex-wrap items-center gap-2">
+                    <span class="text-xs font-bold text-yellow-950 mr-2"><i class="fa-solid fa-filter"></i> Pilih Kuis BAB:</span>
+                    <button onclick="changeQuizFilter('all')" id="filter-btn-all" class="quiz-filter-btn active px-3.5 py-1.5 rounded-xl text-xs font-bold bg-yellow-900 text-yellow-200 shadow">
+                        🌟 Semua BAB (40 Soal)
+                    </button>
+                    <button onclick="changeQuizFilter('bab1')" id="filter-btn-bab1" class="quiz-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white/70 text-yellow-950 hover:bg-white">
+                        ✂️ BAB 1: Khitan (10 Soal)
+                    </button>
+                    <button onclick="changeQuizFilter('bab2')" id="filter-btn-bab2" class="quiz-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white/70 text-yellow-950 hover:bg-white">
+                        👦 BAB 2: Tanda Baligh (10 Soal)
+                    </button>
+                    <button onclick="changeQuizFilter('bab3')" id="filter-btn-bab3" class="quiz-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white/70 text-yellow-950 hover:bg-white">
+                        💧 BAB 3: Bersuci Haidh (10 Soal)
+                    </button>
+                    <button onclick="changeQuizFilter('bab4')" id="filter-btn-bab4" class="quiz-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white/70 text-yellow-950 hover:bg-white">
+                        🌙 BAB 4: Ihtilam (10 Soal)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quiz Box Container -->
+            <div id="quiz-container" class="bg-white rounded-3xl p-6 md:p-8 shadow-xl border border-slate-100 space-y-6">
+                <!-- Question Header -->
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                    <div class="flex items-center gap-2">
+                        <span id="question-category" class="text-xs font-bold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">
+                            BAB 1: Khitan
+                        </span>
+                        <span id="question-level-badge" class="text-xs font-extrabold px-3 py-1 rounded-full text-white bg-emerald-500 shadow-sm">
+                            LOTS
+                        </span>
+                    </div>
+                    <span id="question-number-tag" class="text-xs font-bold text-slate-400">Pertanyaan #1</span>
+                </div>
+
+                <!-- Question Text -->
+                <h3 id="question-text" class="text-lg md:text-xl font-bold text-slate-800 font-fun leading-relaxed">
+                    Memuat Pertanyaan...
+                </h3>
+
+                <!-- Options Grid -->
+                <div id="options-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Options injected dynamically by JS -->
+                </div>
+
+                <!-- Answer Feedback Banner -->
+                <div id="quiz-feedback" class="hidden p-4 rounded-2xl text-sm font-semibold flex items-center gap-3">
+                    <i id="feedback-icon" class="text-xl"></i>
+                    <span id="feedback-text"></span>
+                </div>
+
+                <!-- Footer Navigation -->
+                <div class="flex justify-between items-center pt-4 border-t border-slate-100">
+                    <button id="btn-prev-quiz" onclick="prevQuestion()" class="px-4 py-2 bg-slate-100 text-slate-600 font-bold text-xs rounded-xl hover:bg-slate-200 transition">
+                        <i class="fa-solid fa-arrow-left"></i> Sebelumnya
+                    </button>
+                    <button id="btn-next-quiz" onclick="nextQuestion()" class="px-6 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-fun text-sm rounded-xl transition flex items-center gap-2 shadow-md">
+                        Lanjut <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quiz Result Box (Hidden by default) -->
+            <div id="quiz-result" class="hidden bg-white rounded-3xl p-8 shadow-2xl border-2 border-emerald-300 text-center space-y-6">
+                <div class="w-24 h-24 bg-yellow-100 text-yellow-500 rounded-full flex items-center justify-center text-5xl mx-auto shadow-inner animate-bounce">
+                    <i class="fa-solid fa-trophy"></i>
+                </div>
+                <div>
+                    <h3 class="text-3xl font-bold text-slate-800 font-fun">Alhamdulillah! Kuis Selesai 🎉</h3>
+                    <p class="text-slate-500 text-sm mt-1">Kamu telah menyelesaikan Kuis Fikih Ceria!</p>
+                </div>
+
+                <!-- Final Score Display -->
+                <div class="inline-block bg-emerald-50 border-2 border-emerald-200 rounded-3xl px-8 py-6">
+                    <span class="text-xs text-emerald-700 font-bold uppercase tracking-wider">Skor Akhir Kamu</span>
+                    <div id="final-score" class="text-6xl font-extrabold text-emerald-600 font-fun my-2">0</div>
+                    <p id="score-message" class="text-xs font-semibold text-emerald-800">Hebat Sekali!</p>
+                </div>
+
+                <!-- Actions -->
+                <div class="flex flex-wrap justify-center gap-4">
+                    <button onclick="restartQuiz()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-fun px-6 py-3 rounded-2xl shadow transition flex items-center gap-2">
+                        <i class="fa-solid fa-rotate-right"></i> Coba Kuis Lagi
+                    </button>
+                    <button onclick="openCertificateModal()" class="bg-yellow-400 hover:bg-yellow-300 text-yellow-950 font-fun px-6 py-3 rounded-2xl shadow transition flex items-center gap-2">
+                        <i class="fa-solid fa-award"></i> Lihat Piagam Penghargaan
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- CERTIFICATE MODAL -->
+    <div id="cert-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border-4 border-yellow-400 relative space-y-6">
+            <button onclick="closeCertificateModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 text-xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <!-- Certificate Layout -->
+            <div id="printable-cert" class="bg-gradient-to-b from-yellow-50 to-emerald-50 border-4 border-dashed border-emerald-500 p-6 rounded-2xl text-center space-y-4 relative overflow-hidden">
+                <div class="flex justify-between items-center text-xs font-bold text-emerald-800 border-b border-emerald-200 pb-2">
+                    <span>MI AL-HIDAYAH COKROAMINOTO</span>
+                    <span>KURIKULUM BERBASIS CINTA 2026/2027</span>
+                </div>
+
+                <div class="space-y-1">
+                    <i class="fa-solid fa-award text-4xl text-yellow-500"></i>
+                    <h3 class="text-2xl font-bold font-fun text-emerald-900 uppercase">Piagam Pengalaman Belajar</h3>
+                    <p class="text-xs text-slate-500">Diberikan kepada siswa hebat & sholeh/sholehah:</p>
+                </div>
+
+                <div class="py-2">
+                    <input type="text" id="student-name-input" placeholder="Ketik Namamu Di Sini..." class="text-center font-fun text-xl sm:text-2xl font-bold text-emerald-700 bg-white border-2 border-emerald-300 rounded-xl px-4 py-2 w-full focus:outline-none focus:border-emerald-500">
+                </div>
+
+                <p class="text-xs text-slate-600 max-w-md mx-auto leading-relaxed">
+                    Telah sukses menyelesaikan **Modul Belajar & Kuis Interaktif Fikih Kelas 4** (Khitan, Tanda Baligh, Bersuci Haidh, & Ihtilam) dengan penuh kejujuran dan keceriaan.
+                </p>
+
+                <div class="flex justify-between items-end pt-4 border-t border-emerald-200 text-xs">
+                    <div class="text-left">
+                        <p class="font-bold text-slate-700">Tanggal Selesai:</p>
+                        <p id="cert-date" class="text-slate-500">27 Agustus 2026</p>
+                    </div>
+                    <div class="text-center">
+                        <span class="inline-block px-3 py-1 bg-yellow-400 text-yellow-950 rounded-full font-bold font-fun" id="cert-score-badge">
+                            Skor: 100 / 100
+                        </span>
+                    </div>
+                    <div class="text-right">
+                        <p class="font-bold text-slate-700">Guru Fikih</p>
+                        <p class="text-emerald-700 font-semibold mt-4">MI Al-Hidayah</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex justify-end gap-3">
+                <button onclick="closeCertificateModal()" class="px-5 py-2 bg-slate-100 text-slate-600 font-bold rounded-xl text-xs hover:bg-slate-200">
+                    Tutup
+                </button>
+                <button onclick="printCertificate()" class="px-5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-fun rounded-xl text-xs flex items-center gap-2">
+                    <i class="fa-solid fa-print"></i> Cetak / Simpan Piagam
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-emerald-900 text-emerald-100 py-6 border-t-4 border-yellow-400 mt-12">
+        <div class="max-w-7xl mx-auto px-4 text-center space-y-2">
+            <p class="font-fun text-base font-bold text-yellow-300 flex items-center justify-center gap-2">
+                <i class="fa-solid fa-heart text-pink-400"></i> Media Pembelajaran Fikih Kelas 4 MI Al-Hidayah Cokroaminoto
+            </p>
+            <p class="text-xs text-emerald-300">
+                Mengembangkan Pendidikan Islam Karakter dengan Kurikulum Berbasis Cinta T.A. 2026/2027
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Web Audio Synthesizer for sound effects
+        class SoundFX {
+            constructor() {
+                this.ctx = null;
+            }
+            init() {
+                if (!this.ctx) {
+                    this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+            }
+            playTone(freq, type, duration) {
+                try {
+                    this.init();
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = type;
+                    osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
+                    gain.gain.setValueAtTime(0.1, this.ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, this.ctx.currentTime + duration);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start();
+                    osc.stop(this.ctx.currentTime + duration);
+                } catch (e) {}
+            }
+            click() { this.playTone(600, 'sine', 0.1); }
+            correct() {
+                this.playTone(523.25, 'triangle', 0.15);
+                setTimeout(() => this.playTone(659.25, 'triangle', 0.2), 100);
+            }
+            wrong() {
+                this.playTone(220, 'sawtooth', 0.2);
+            }
+            fanfare() {
+                const notes = [440, 554.37, 659.25, 880];
+                notes.forEach((n, i) => {
+                    setTimeout(() => this.playTone(n, 'triangle', 0.3), i * 120);
+                });
+            }
+        }
+        const sound = new SoundFX();
+
+        // State Management
+        let totalStars = parseInt(localStorage.getItem('fikih_stars')) || 0;
+        let completedModules = JSON.parse(localStorage.getItem('fikih_completed')) || [];
+
+        // Update initial Star display
+        document.getElementById('star-count').innerText = `${totalStars} Bintang`;
+
+        // Tab Navigation System
+        function switchTab(tabId) {
+            sound.click();
+            const tabs = ['beranda', 'bab1', 'bab2', 'bab3', 'bab4', 'kuis'];
+            tabs.forEach(id => {
+                const section = document.getElementById(`tab-${id}`);
+                const btn = document.getElementById(`nav-${id}`);
+                if (id === tabId) {
+                    section.classList.remove('hidden');
+                    btn.classList.add('active');
+                    btn.classList.remove('bg-white', 'text-slate-700');
+                } else {
+                    section.classList.add('hidden');
+                    btn.classList.remove('active');
+                    if (id !== 'kuis') {
+                        btn.classList.add('bg-white', 'text-slate-700');
+                    }
+                }
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Complete Module Star Reward
+        function markModuleComplete(moduleId) {
+            if (!completedModules.includes(moduleId)) {
+                completedModules.push(moduleId);
+                totalStars += 25;
+                localStorage.setItem('fikih_stars', totalStars);
+                localStorage.setItem('fikih_completed', JSON.stringify(completedModules));
+                document.getElementById('star-count').innerText = `${totalStars} Bintang`;
+                
+                sound.fanfare();
+                confetti({ particleCount: 60, spread: 70, origin: { y: 0.6 } });
+
+                const btn = document.getElementById(`btn-complete-${moduleId}`);
+                if (btn) {
+                    btn.classList.remove('bg-emerald-600', 'bg-blue-600', 'bg-pink-600', 'bg-purple-600');
+                    btn.classList.add('bg-slate-400');
+                    btn.innerHTML = `<i class="fa-solid fa-check"></i> Sudah Selesai!`;
+                }
+            }
+        }
+
+        // Bath Steps Interactive Simulator
+        const bathStepsData = {
+            1: {
+                title: "Langkah 1: Niat & Membaca Basmalah",
+                desc: "Mulai bersuci dengan membaca Basmalah dan berniat di dalam hati untuk menghilangkan hadas besar ikhlas karena Allah SWT."
+            },
+            2: {
+                title: "Langkah 2: Mencuci Kedua Telapak Tangan 3 Kali",
+                desc: "Basuh kedua telapak tangan hingga bersih sebanyak 3 kali agar terbebas dari kotoran sebelum bersuci."
+            },
+            3: {
+                title: "Langkah 3: Membersihkan Kemaluan & Najis",
+                desc: "Gunakan tangan kiri dengan sabun/air bersih untuk membersihkan seluruh sisa najis atau kotoran yang menempel di tubuh."
+            },
+            4: {
+                title: "Langkah 4: Berwudhu Sempurna",
+                desc: "Lakukan gerakan wudhu secara sempurna sebagaimana wudhu untuk shalat 5 waktu."
+            },
+            5: {
+                title: "Langkah 5: Menyiramkan Air ke Seluruh Tubuh",
+                desc: "Guyur air ke sela-sela rambut kepala sebanyak 3 kali, lalu siram ke seluruh tubuh dari sebelah kanan kemudian sebelah kiri hingga merata."
+            }
+        };
+
+        function showBathStep(step) {
+            sound.click();
+            for (let i = 1; i <= 5; i++) {
+                const btn = document.getElementById(`bath-step-btn-${i}`);
+                if (i === step) {
+                    btn.className = "bath-step-btn border-2 border-emerald-500 bg-emerald-50 text-emerald-900 p-3 rounded-2xl text-left transition font-fun text-sm flex flex-col justify-between h-28";
+                } else {
+                    btn.className = "bath-step-btn border-2 border-slate-200 hover:border-emerald-300 p-3 rounded-2xl text-left transition font-fun text-sm flex flex-col justify-between h-28";
+                }
+            }
+            document.getElementById('bath-step-title').innerText = bathStepsData[step].title;
+            document.getElementById('bath-step-desc').innerText = bathStepsData[step].desc;
+        }
+
+        // COMPLETE 40 QUIZ QUESTIONS DATABASE (10 per BAB with LOTS, MOTS, HOTS classification)
+        const masterQuizDatabase = {
+            bab1: [
+                {
+                    babKey: "bab1",
+                    category: "BAB 1: Khitan",
+                    level: "LOTS",
+                    question: "Secara bahasa (etimologi), kata 'Khitan' memiliki arti...",
+                    options: ["Memotong kulit pembalut", "Menyucikan kotoran", "Merawat kesehatan", "Membersihkan kemaluan"],
+                    answer: 0,
+                    explanation: "Secara bahasa khitan berarti memotong, yaitu memotong kulit pembalut (kulup) yang menutup ujung kemaluan laki-laki."
+                },
+                {
+                    babKey: "bab1",
+                    category: "BAB 1: Khitan",
+                    level: "LOTS",
+                    question: "Siapakah Nabi pertama yang menerima syariat perintah khitan dari Allah SWT saat berusia 80 tahun?",
+                    options: ["Nabi Muhammad SAW", "Nabi Musa A.S.", "Nabi Ibrahim A.S.", "Nabi Isa A.S."],
+                    answer: 2,
+                    explanation: "Syariat khitan pertama kali diperintahkan Allah SWT kepada Nabi Ibrahim A.S. ketika beliau berusia 80 tahun."
+                },
+                {
+                    babKey: "bab1",
+                    category: "BAB 1: Khitan",
+                    level: "LOTS",
+                    question: "Hukum berkhitan bagi seorang anak laki-laki muslim adalah...",
+                    options: ["Sunnah Muakkad", "Wajib", "Makruh", "Mubah"],
+                    answer: 1,
+                    explanation: "Bagi anak laki-laki muslim, khitan hukumnya WAJIB karena berkaitan langsung dengan keabsahan bersuci dalam shalat."
+                },
+                {
+                    babKey: "bab1",
+                    category: "BAB 1: Khitan",
+                    level: "MOTS",
+                    question: "Mengapa pemotongan kulup (pembalut) pada organ laki-laki sangat penting untuk keabsahan ibadah shalat?",
+                    options: ["Agar pakaian tidak menjadi basah saat berwudhu", "Mencegah sisa kotoran air seni menempel dan mengendap di balik kulup", "Agar anak terlihat makin gagah dan pemberani", "Menjadi syarat utama mendaftar sekolah agama"],
+                    answer: 1,
+                    explanation: "Kulup yang tidak dikhitan dapat menampung sisa air kencing (najis). Jika najis tertahan, bersuci tidak sempurna dan shalat tidak sah."
+                },
+                {
+                    babKey: "bab1",
+                    category: "BAB 1: Khitan",
+                    level: "MOTS",
+                    question: "Kapan waktu yang paling disunnahkan untuk melaksanakan khitan bagi anak-anak menurut kebiasaan Rasulullah SAW?",
+                    options: ["Saat berusia 17 tahun", "Saat sudah lulus sekolah", "Saat masih bayi atau berusia muda sebelum baligh", "Saat hari raya Idul Fitri"],
+                    answer: 2,
+                    explanation: "Sunnah berkhitan adalah saat anak masih bayi atau usia muda (sebelum baligh) agar proses penyembuhan cepat dan suci sejak dini."
+                },
+                {
+                    babKey: "bab1",
+                    category: "BAB 1: Khitan",
+                    level: "MOTS",
+                    question: "Khitan merupakan salah satu bagian dari fitrah manusia. Manakah yang BUKAN merupakan amalan fitrah sebagaimana disebutkan dalam hadits?",
+                    options: ["Mencukur kumis", "Memotong kuku", "Mewarnai rambut dengan warna hitam", "Mencabut bulu ketiak"],
+                    answer: 2,
+                    explanation: "Amalan fitrah dalam hadits meliputi khitan, mencukur kumis, memotong kuku, dan mencabut bulu ketiak. Mewarnai rambut hitam bukan fitrah."
+                },
+                {
+                    babKey: "bab1",
+                    category: "BAB 1: Khitan",
+                    level: "HOTS",
+                    question: "Ahmad berusia 9 tahun merasa sangat takut untuk disunat karena mendengar cerita teman-temannya. Sebagai sahabat yang memahami Fikih Kurikulum Cinta, nasihat manakah yang paling edukatif?",
+                    options: ["Menakut-nakuti Ahmad bahwa dosa besar jika tidak sunat hari ini", "Menjelaskan bahwa khitan adalah wujud cinta kepada Allah agar tubuh suci, sehat, dan terhindar dari kuman penyakit", "Menyarankan Ahmad untuk bersembunyi saja agar tidak disunat", "Membiarkan Ahmad tidak disunat sampai usianya 20 tahun"],
+                    answer: 1,
+                    explanation: "Nasihat berbasis Kurikulum Cinta menyampaikan khitan secara positif sebagai rasa syukur dan kasih sayang kepada tubuh yang diciptakan Allah."
+                },
+                {
+                    babKey: "bab1",
+                    category: "BAB 1: Khitan",
+                    level: "HOTS",
+                    question: "Mengapa Fikih membedakan hukum khitan antara laki-laki (wajib) dan perempuan (makrumah/kehormatan)? Analisis alasan utamanya!",
+                    options: ["Karena anak laki-laki lebih sering bermain di luar rumah", "Karena struktur fisik laki-laki memiliki kulup yang menampung najis kencing, sedangkan perempuan tidak", "Karena biaya khitan perempuan lebih mahal daripada laki-laki", "Karena perempuan tidak diwajibkan melaksanakan shalat lima waktu"],
+                    answer: 1,
+                    explanation: "Secara medis & Fikih, kulup pada laki-laki mengendapkan najis air seni yang menghalangi sahnya shalat, sedangkan pada perempuan hanya bersifat menjaga kehormatan."
+                },
+                {
+                    babKey: "bab1",
+                    category: "BAB 1: Khitan",
+                    level: "HOTS",
+                    question: "Dokter menjelaskan bahwa khitan menurunkan risiko infeksi saluran kemih dan kanker secara signifikan. Hal ini membuktikan bahwa syariat Fikih Islam...",
+                    options: ["Hanya cocok diterapkan pada zaman dahulu kala", "Sangat selaras dengan kebersihan dan kemajuan ilmu kesehatan medis modern", "Dibuat berdasarkan aturan adat istiadat suku tertentu", "Menyulitkan umat manusia dalam beribadah"],
+                    answer: 1,
+                    explanation: "Syariat Islam (khitan) mengandung hikmah medis luar biasa yang terbukti secara ilmiah menyegarkan kesehatan dan kebersihan."
+                },
+                {
+                    babKey: "bab1",
+                    category: "BAB 1: Khitan",
+                    level: "MOTS",
+                    question: "Apa konsekuensi hukum ibadah shalat bagi seorang laki-laki yang sudah baligh namun menolak untuk dikhitan tanpa alasan medis?",
+                    options: ["Shalatnya tetap sempurna tanpa halangan", "Shalatnya berisiko tidak sah karena membawa sisa najis yang terperangkap", "Boleh mengganti shalat dengan membayar fidyah", "Cukup berwudhu tanpa perlu membersihkan kemaluan"],
+                    answer: 1,
+                    explanation: "Jika belum dikhitan, sisa kencing terjebak di kulup sehingga saat shalat ia membawa najis yang membatalkan keabsahan shalatnya."
+                }
+            ],
+            bab2: [
+                {
+                    babKey: "bab2",
+                    category: "BAB 2: Tanda Baligh",
+                    level: "LOTS",
+                    question: "Secara bahasa (etimologi), kata 'Baligh' memiliki arti...",
+                    options: ["Tumbuh besar", "Sampai atau cukup umur", "Berilmu tinggi", "Suci dari dosa"],
+                    answer: 1,
+                    explanation: "Baligh secara bahasa berarti 'sampai', yaitu seseorang telah sampai pada usia kedewasaan menurut hukum Islam."
+                },
+                {
+                    babKey: "bab2",
+                    category: "BAB 2: Tanda Baligh",
+                    level: "LOTS",
+                    question: "Seseorang yang sudah baligh dan berakal sehat sehingga dibebani kewajiban syariat agama Islam dinamakan...",
+                    options: ["Muallaf", "Mustahik", "Mukallaf", "Munafik"],
+                    answer: 2,
+                    explanation: "Mukallaf adalah sebutan bagi muslim baligh dan berakal yang sudah wajib menjalankan semua hukum syariat secara penuh."
+                },
+                {
+                    babKey: "bab2",
+                    category: "BAB 2: Tanda Baligh",
+                    level: "LOTS",
+                    question: "Tanda biologis utama baligh bagi seorang anak laki-laki menurut syariat Fikih adalah...",
+                    options: ["Suara berubah berat", "Mengalami Ihtilam (Mimpi Basah)", "Tumbuh tinggi badan", "Tumbuh jakun"],
+                    answer: 1,
+                    explanation: "Tanda utama baligh syar'i laki-laki adalah mengalami ihtilam (keluarnya mani saat tidur)."
+                },
+                {
+                    babKey: "bab2",
+                    category: "BAB 2: Tanda Baligh",
+                    level: "LOTS",
+                    question: "Tanda biologis utama baligh bagi seorang anak perempuan adalah...",
+                    options: ["Haidh (Menstruasi)", "Penglihatan bertambah tajam", "Mengalami Ihtilam", "Pertumbuhan rambut memanjang"],
+                    answer: 0,
+                    explanation: "Haidh (keluarnya darah menstruasi dari rahim) merupakan tanda baligh utama bagi anak perempuan."
+                },
+                {
+                    babKey: "bab2",
+                    category: "BAB 2: Tanda Baligh",
+                    level: "MOTS",
+                    question: "Apabila seorang anak laki-laki/perempuan belum mengalami ihtilam atau haidh, pada usia berapa ia otomatis dianggap baligh?",
+                    options: ["10 Tahun", "12 Tahun", "15 Tahun (Hijriyah)", "18 Tahun"],
+                    answer: 2,
+                    explanation: "Batas usia maksimal baligh dalam Fikih adalah tepat berusia 15 tahun menurut penanggalan Hijriyah."
+                },
+                {
+                    babKey: "bab2",
+                    category: "BAB 2: Tanda Baligh",
+                    level: "MOTS",
+                    question: "Budi berusia 13 tahun dan baru saja mengalami ihtilam. Manakah perubahan status hukum ibadah yang terjadi pada diri Budi?",
+                    options: ["Ibadah shalatnya masih ditanggung penuh oleh orang tua", "Wajib melaksankan Shalat 5 Waktu dan Puasa Ramadhan secara mandiri", "Belum wajib shalat sampai berusia 17 tahun", "Boleh meninggalkan shalat jika sedang lelah belajar"],
+                    answer: 1,
+                    explanation: "Setelah mengalami tanda baligh, seseorang menjadi Mukallaf yang wajib beribadah secara mandiri dan dicatat perbuatannya."
+                },
+                {
+                    babKey: "bab2",
+                    category: "BAB 2: Tanda Baligh",
+                    level: "HOTS",
+                    question: "Syifa berusia 11 tahun belum haidh, sedangkan sahabatnya Aisyah usia 10 tahun sudah haidh. Syifa merasa cemas. Pemahaman Fikih yang tepat adalah...",
+                    options: ["Syifa harus meminum obat agar cepat haidh", "Perkembangan fisik setiap anak berbeda-beda antara usia 9 hingga 15 tahun, sehingga Syifa tidak perlu cemas", "Syifa dianggap berdosa karena terlambat haidh", "Syifa belum boleh belajar Fikih sebelum haidh"],
+                    answer: 1,
+                    explanation: "Awal masa baligh bervariasi antara usia 9 sampai 15 tahun. Keadaan tersebut normal dan patut disyukuri tanpa perlu cemas."
+                },
+                {
+                    babKey: "bab2",
+                    category: "BAB 2: Tanda Baligh",
+                    level: "MOTS",
+                    question: "Manakah di bawah ini yang BUKAN merupakan kewajiban utama seorang muslim setelah memasuki masa Mukallaf?",
+                    options: ["Menjaga shalat fardhu 5 waktu tepat waktu", "Menutup aurat dengan rapi dan sopan", "Berpuasa di bulan Ramadhan", "Mencari harta melimpah sebanyak-banyaknya"],
+                    answer: 3,
+                    explanation: "Mencari harta melimpah bukan kewajiban syariat baligh. Kewajiban utama adalah shalat, puasa, menutup aurat, dan berbuat baik."
+                },
+                {
+                    babKey: "bab2",
+                    category: "BAB 2: Tanda Baligh",
+                    level: "HOTS",
+                    question: "Bandingkan pencatatan amal antara anak yang belum baligh (mumayyiz) dengan seseorang yang sudah baligh (mukallaf)!",
+                    options: ["Anak belum baligh tidak mendapatkan pahala sama sekali", "Pahala kebaikan anak belum baligh dicatat, sedangkan dosa baru dicatat penuh setelah ia baligh (mukallaf)", "Orang mukallaf bebas dari dosa jika lupa", "Semua dosa anak ditanggung oleh gurunya di sekolah"],
+                    answer: 1,
+                    explanation: "Berdasarkan hadits, pena pencatat dosa diangkat dari anak-anak sampai ia baligh. Kebaikan anak tetap bernilai pahala."
+                },
+                {
+                    babKey: "bab2",
+                    category: "BAB 2: Tanda Baligh",
+                    level: "HOTS",
+                    question: "Mengapa niat dan rasa keikhlasan pribadi menjadi sangat krusial dalam beribadah saat seseorang sudah memasuki usia baligh?",
+                    options: ["Karena ibadah bukan lagi formalitas ikut-ikutan orang tua, melainkan pertanggungjawaban langsung kepada Allah", "Agar dipuji oleh teman-teman di sekolah", "Supaya mendapatkan nilai tinggi dari guru Fikih", "Karena perintah orang tua sudah tidak berlaku lagi"],
+                    answer: 0,
+                    explanation: "Masa baligh adalah titik awal pertanggungjawaban amal secara mandiri di hadapan Allah SWT."
+                }
+            ],
+            bab3: [
+                {
+                    babKey: "bab3",
+                    category: "BAB 3: Bersuci Haidh",
+                    level: "LOTS",
+                    question: "Darah alami yang keluar dari rahim wanita secara rutin pada waktu tertentu saat sehat dinamakan...",
+                    options: ["Darah Nifas", "Darah Haidh", "Darah Istihadhah", "Darah Wiladah"],
+                    answer: 1,
+                    explanation: "Darah haidh adalah darah biologis alami wanita sehat yang menandakan kematangan reproduksi."
+                },
+                {
+                    babKey: "bab3",
+                    category: "BAB 3: Bersuci Haidh",
+                    level: "LOTS",
+                    question: "Berapakah durasi waktu paling sedikit (minimal) keluarnya darah haidh menurut Fikih madzhab Syafi'i?",
+                    options: ["12 Jam", "1 Hari 1 Malam (24 Jam)", "3 Hari 3 Malam", "7 Hari 7 Malam"],
+                    answer: 1,
+                    explanation: "Batas minimal waktu haidh adalah 24 jam atau 1 hari 1 malam."
+                },
+                {
+                    babKey: "bab3",
+                    category: "BAB 3: Bersuci Haidh",
+                    level: "LOTS",
+                    question: "Durasi maksimal (paling lama) keluarnya darah haidh bagi wanita adalah...",
+                    options: ["7 Hari 7 Malam", "10 Hari 10 Malam", "15 Hari 15 Malam", "30 Hari"],
+                    answer: 2,
+                    explanation: "Batas paling lama haidh adalah 15 hari 15 malam. Jika lebih dari itu dinamakan darah penyakit (istihadhah)."
+                },
+                {
+                    babKey: "bab3",
+                    category: "BAB 3: Bersuci Haidh",
+                    level: "MOTS",
+                    question: "Manakah pasangan ibadah yang DILARANG dilakukan oleh wanita yang sedang mengalami haidh?",
+                    options: ["Mendengarkan pengajian dan bersedekah", "Melaksanakan Shalat dan Berpuasa", "Berdoa dan Berzikir", "Membaca buku ilmu pengetahuan"],
+                    answer: 1,
+                    explanation: "Wanita haidh berada dalam hadas besar sehingga dilarang shalat, berpuasa, tawaf, dan memegang mushaf Al-Qur'an."
+                },
+                {
+                    babKey: "bab3",
+                    category: "BAB 3: Bersuci Haidh",
+                    level: "MOTS",
+                    question: "Jika seorang wanita tidak berpuasa Ramadhan selama 6 hari karena haidh, bagaimana ketentuan hukum pengantian ibadahnya?",
+                    options: ["Wajib mengqadha (mengganti) puasa dan shalatnya", "Wajib mengqadha puasanya saja, dan tidak perlu mengqadha shalatnya", "Cukup membayar fidyah tanpa perlu berpuasa", "Bebas dari kewajiban mengganti apa pun"],
+                    answer: 1,
+                    explanation: "Wanita haidh wajib mengqadha puasa Ramadhan yang ditinggalkan, namun gugur kewajiban mengqadha shalat."
+                },
+                {
+                    babKey: "bab3",
+                    category: "BAB 3: Bersuci Haidh",
+                    level: "MOTS",
+                    question: "Satu-satunya tata cara mensucikan diri kembali dari hadas besar haidh agar boleh beribadah shalat adalah dengan...",
+                    options: ["Berwudhu biasa 3 kali", "Bertayammum dengan debu", "Mandi Wajib (Mandi Janabah)", "Mencuci kaki dan tangan"],
+                    answer: 2,
+                    explanation: "Hadas besar haidh hanya bisa disucikan dengan mandi wajib (mengalirkan air merata ke seluruh tubuh beserta niat)."
+                },
+                {
+                    babKey: "bab3",
+                    category: "BAB 3: Bersuci Haidh",
+                    level: "HOTS",
+                    question: "Fatimah mendapati darah keluar dari rahimnya selama 17 hari berturut-turut. Berdasarkan analisis Fikih haidh, darah pada hari ke-16 dan 17 disebut...",
+                    options: ["Darah Haidh tambahan", "Darah Istihadhah (darah penyakit)", "Darah Nifas", "Darah segar biasa"],
+                    answer: 1,
+                    explanation: "Darah yang keluar melebihi batas maksimal haidh (15 hari) disebut darah Istihadhah. Wanita wajib mandi dan shalat kembali."
+                },
+                {
+                    babKey: "bab3",
+                    category: "BAB 3: Bersuci Haidh",
+                    level: "HOTS",
+                    question: "Mengapa Islam membebaskan wanita dari kewajiban mengqadha shalat yang ditinggalkan selama haidh? Analisis hikmah rukhshah (keringanan) ini!",
+                    options: ["Karena shalat tidak penting dilakukan oleh wanita", "Merupakan bentuk kemudahan dan kasih sayang Allah agar tidak memberatkan wanita karena shalat terjadi berulang 5 kali sehari", "Karena wanita haidh tidak diperbolehkan mengingat Allah", "Agar wanita bisa beristirahat penuh tanpa beribadah"],
+                    answer: 1,
+                    explanation: "Jika shalat diqadha, jumlahnya sangat banyak dan memberatkan. Berbeda dengan puasa Ramadhan yang hanya setahun sekali."
+                },
+                {
+                    babKey: "bab3",
+                    category: "BAB 3: Bersuci Haidh",
+                    level: "MOTS",
+                    question: "Dalam rukun mandi wajib, manakah dua hal paling utama yang menentukan SAH atau TIDAKNYA mandi tersebut?",
+                    options: ["Memakai sabun wangi dan handuk bersih", "Niat dan membasuh/meratakan air ke seluruh bagian luar tubuh", "Membaca doa setelah wudhu dan bersiul", "Mandi di ruangan tertutup dan memakai air hangat"],
+                    answer: 1,
+                    explanation: "Rukun mandi wajib hanya dua: (1) Niat di dalam hati, dan (2) Meratakan air ke seluruh kulit dan rambut tubuh."
+                },
+                {
+                    babKey: "bab3",
+                    category: "BAB 3: Bersuci Haidh",
+                    level: "HOTS",
+                    question: "Halimah menyiram seluruh tubuhnya dengan air saat mandi setelah haidh, namun ia lupa membaca niat mandi wajib di dalam hati. Bagaimana status kesucian Halimah?",
+                    options: ["Sudah suci karena tubuhnya sudah segar dan bersih", "Mandinya belum sah sebagai mandi wajib, sehingga ia wajib mengulang niat dan menyiramkan air kembali", "Cukup diganti dengan wudhu sebelum shalat", "Boleh langsung melaksanakan shalat Subuh"],
+                    answer: 1,
+                    explanation: "Niat adalah rukun utama mandi wajib. Tanpa niat, mandi tersebut hanya mandi biasa dan belum menghilangkan hadas besar."
+                }
+            ],
+            bab4: [
+                {
+                    babKey: "bab4",
+                    category: "BAB 4: Ihtilam",
+                    level: "LOTS",
+                    question: "Peristiwa keluarnya cairan mani dari kemaluan seseorang saat sedang tidur lelap dinamakan...",
+                    options: ["Istihadhah", "Ihtilam (Mimpi Basah)", "Nifas", "Wadly"],
+                    answer: 1,
+                    explanation: "Ihtilam adalah peristiwa alami keluarnya mani saat tidur yang menandakan balighnya anak laki-laki."
+                },
+                {
+                    babKey: "bab4",
+                    category: "BAB 4: Ihtilam",
+                    level: "LOTS",
+                    question: "Kondisi seseorang setelah mengalami ihtilam namun belum melakukan mandi wajib dinamakan dalam kondisi...",
+                    options: ["Hadas Kecil", "Junub (Hadas Besar)", "Subhat", "Tahir"],
+                    answer: 1,
+                    explanation: "Keluarnya mani menyebabkan seseorang berstatus Junub atau berhadas besar."
+                },
+                {
+                    babKey: "bab4",
+                    category: "BAB 4: Ihtilam",
+                    level: "LOTS",
+                    question: "Lafal niat mandi wajib setelah ihtilam diawali dengan bacaan...",
+                    options: ["Nawaitul wudhu-a...", "Nawaitul ghusla liraf'il hadatsil akbari minal janabati...", "Bismillahi tawakkaltu...", "Nawaitu shauma ghadin..."],
+                    answer: 1,
+                    explanation: "Lafazh niat mandi janabah: Nawaitul ghusla liraf'il hadatsil akbari minal janabati fardhan lillahi ta'ala."
+                },
+                {
+                    babKey: "bab4",
+                    category: "BAB 4: Ihtilam",
+                    level: "MOTS",
+                    question: "Rizky terbangun di pagi hari dan menyadari bahwa ia telah mengalami ihtilam. Apa langkah pertama yang HARUS dilakukan Rizky sebelum Shalat Subuh?",
+                    options: ["Langsung mengambil air wudhu dan shalat", "Segera melaksanakan Mandi Wajib (Janabah)", "Mengganti baju saja tanpa mandi", "Kembali tidur sampai siang hari"],
+                    answer: 1,
+                    explanation: "Orang yang junub wajib mandi janabah terlebih dahulu agar suci dari hadas besar sebelum melaksanakan shalat."
+                },
+                {
+                    babKey: "bab4",
+                    category: "BAB 4: Ihtilam",
+                    level: "MOTS",
+                    question: "Manakah amalan ibadah yang BOLEH dilakukan oleh seseorang yang sedang berhadas besar (junub)?",
+                    options: ["Membaca Al-Qur'an dengan memegang mushaf", "Melaksanakan Shalat Sunnah Tahajud", "Berdoa atau membaca zikir lisan tanpa menyentuh Al-Qur'an", "Melakukan Tawaf di sekeliling Ka'bah"],
+                    answer: 2,
+                    explanation: "Membaca zikir atau doa secara lisan diperbolehkan, sedangkan shalat, tawaf, dan menyentuh mushaf dilarang."
+                },
+                {
+                    babKey: "bab4",
+                    category: "BAB 4: Ihtilam",
+                    level: "MOTS",
+                    question: "Berwudhu secara sempurna sebelum mengguyur air ke seluruh tubuh dalam urutan mandi wajib hukumnya adalah...",
+                    options: ["Rukun Wajib", "Sunnah Muakkad", "Harus dihindari", "Makruh"],
+                    answer: 1,
+                    explanation: "Berwudhu sebelum menyiram tubuh merupakan amalan sunnah yang dicontohkan Rasulullah SAW saat mandi wajib."
+                },
+                {
+                    babKey: "bab4",
+                    category: "BAB 4: Ihtilam",
+                    level: "HOTS",
+                    question: "Farhan ragu apakah cairan di celananya air kencing atau mani setelah bangun tidur. Setelah diperiksa, terdapat sifat khas lengket dan bau khas mani. Analisis tindakan Fikih yang tepat!",
+                    options: ["Abaikan saja karena hanya ragu-ragu", "Farhan wajib mandi janabah dan mencuci pakaian yang terkena noda cairan tersebut", "Cukup memercikkan air ke pakaian lalu shalat", "Menunggu hingga besok untuk memastikan"],
+                    answer: 1,
+                    explanation: "Jika terbukti memiliki tanda-tanda mani, maka statusnya adalah junub sehingga wajib mandi dan mencuci pakaian dari najis."
+                },
+                {
+                    babKey: "bab4",
+                    category: "BAB 4: Ihtilam",
+                    level: "HOTS",
+                    question: "Kapan tayammum diperbolehkan menggantikan mandi wajib bagi orang yang mengalami ihtilam?",
+                    options: ["Saat malas mengambil air dingin di kamar mandi", "Ketika tidak ada air sama sekali setelah berusaha mencari atau sakit berat yang dilarang terkena air oleh dokter", "Saat waktu shalat tinggal 1 menit", "Setiap hari saat musim hujan tiba"],
+                    answer: 1,
+                    explanation: "Tayammum pengganti mandi wajib hanya sah dalam kondisi uzur syar'i seperti ketiadaan air atau sakit berbahaya."
+                },
+                {
+                    babKey: "bab4",
+                    category: "BAB 4: Ihtilam",
+                    level: "MOTS",
+                    question: "Bagaimanakah cara membersihkan air mani yang mengenai pakaian jika cairan tersebut sudah mengering menurut Fikih?",
+                    options: ["Harus dibakar pakaiannya", "Bisa dikerik/dikerok sampai bersih jika suci atau dicuci dengan air bersih", "Tidak bisa disucikan lagi", "Cukup dijemur di bawah sinar matahari"],
+                    answer: 1,
+                    explanation: "Mani menurut sebagian ulama adalah suci, namun pakaian yang terkena disunnahkan dikerik jika kering atau dicuci agar bersih."
+                },
+                {
+                    babKey: "bab4",
+                    category: "BAB 4: Ihtilam",
+                    level: "HOTS",
+                    question: "Bagaimana Kurikulum Cinta mengajarkan sikap mental seorang anak laki-laki ketika mengalami ihtilam untuk pertama kalinya?",
+                    options: ["Merasa takut dan mengurung diri di dalam kamar", "Bersikap tenang, bersyukur atas tumbuhnya kedewasaan, dan paham cara bersuci tanpa rasa malu berlebihan", "Pamer kepada teman-teman di sekolah", "Menyalahkan orang tua karena tidak memberi tahu"],
+                    answer: 1,
+                    explanation: "Kurikulum Cinta mengajarkan pemahaman baligh dengan rasa bersyukur, tenang, percaya diri, dan bertanggung jawab menjaga kesucian."
+                }
+            ]
+        };
+
+        // QUIZ ENGINE STATE
+        let activeQuizQuestions = [];
+        let currentQuizFilter = 'all'; // 'all', 'bab1', 'bab2', 'bab3', 'bab4'
+        let currentQuestionIndex = 0;
+        let userAnswers = [];
+        let quizScore = 0;
+
+        function buildActiveQuizQuestions(filter) {
+            currentQuizFilter = filter;
+            if (filter === 'all') {
+                activeQuizQuestions = [
+                    ...masterQuizDatabase.bab1,
+                    ...masterQuizDatabase.bab2,
+                    ...masterQuizDatabase.bab3,
+                    ...masterQuizDatabase.bab4
+                ];
+            } else {
+                activeQuizQuestions = [...masterQuizDatabase[filter]];
+            }
+            userAnswers = new Array(activeQuizQuestions.length).fill(null);
+            currentQuestionIndex = 0;
+        }
+
+        function changeQuizFilter(filter) {
+            sound.click();
+            
+            // Update UI filter pills
+            const filterBtns = ['all', 'bab1', 'bab2', 'bab3', 'bab4'];
+            filterBtns.forEach(f => {
+                const btn = document.getElementById(`filter-btn-${f}`);
+                if (f === filter) {
+                    btn.className = "quiz-filter-btn active px-3.5 py-1.5 rounded-xl text-xs font-bold bg-yellow-900 text-yellow-200 shadow";
+                } else {
+                    btn.className = "quiz-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white/70 text-yellow-950 hover:bg-white";
+                }
+            });
+
+            // Rebuild questions and reset container
+            buildActiveQuizQuestions(filter);
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('quiz-container').classList.remove('hidden');
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            if (activeQuizQuestions.length === 0) return;
+
+            const q = activeQuizQuestions[currentQuestionIndex];
+            document.getElementById('question-category').innerText = q.category;
+            document.getElementById('question-text').innerText = `${currentQuestionIndex + 1}. ${q.question}`;
+            document.getElementById('question-number-tag').innerText = `Pertanyaan #${currentQuestionIndex + 1}`;
+            document.getElementById('quiz-progress-text').innerText = `Soal ${currentQuestionIndex + 1} dari ${activeQuizQuestions.length}`;
+
+            // Set Cognitive Level Badge (LOTS / MOTS / HOTS)
+            const levelBadge = document.getElementById('question-level-badge');
+            levelBadge.innerText = q.level;
+            if (q.level === 'LOTS') {
+                levelBadge.className = 'text-xs font-extrabold px-3 py-1 rounded-full text-white bg-emerald-500 shadow-sm';
+            } else if (q.level === 'MOTS') {
+                levelBadge.className = 'text-xs font-extrabold px-3 py-1 rounded-full text-white bg-blue-500 shadow-sm';
+            } else if (q.level === 'HOTS') {
+                levelBadge.className = 'text-xs font-extrabold px-3 py-1 rounded-full text-white bg-purple-600 shadow-sm animate-pulse';
+            }
+
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+
+            const feedback = document.getElementById('quiz-feedback');
+            feedback.classList.add('hidden');
+
+            q.options.forEach((opt, idx) => {
+                const isSelected = userAnswers[currentQuestionIndex] === idx;
+                const optBtn = document.createElement('button');
+                optBtn.className = `p-4 rounded-2xl border-2 text-left font-semibold text-sm transition flex items-center justify-between ${
+                    isSelected 
+                    ? 'border-emerald-500 bg-emerald-50 text-emerald-900 shadow-md' 
+                    : 'border-slate-200 hover:border-emerald-300 bg-white text-slate-700'
+                }`;
+                optBtn.onclick = () => selectOption(idx);
+                optBtn.innerHTML = `
+                    <span>${String.fromCharCode(65 + idx)}. ${opt}</span>
+                    ${isSelected ? '<i class="fa-solid fa-circle-check text-emerald-600 text-lg"></i>' : ''}
+                `;
+                optionsContainer.appendChild(optBtn);
+            });
+
+            // If question was answered, show feedback
+            if (userAnswers[currentQuestionIndex] !== null) {
+                showQuestionFeedback(userAnswers[currentQuestionIndex] === q.answer, q.explanation);
+            }
+
+            // Update prev/next button states
+            document.getElementById('btn-prev-quiz').style.visibility = currentQuestionIndex === 0 ? 'hidden' : 'visible';
+            document.getElementById('btn-next-quiz').innerHTML = currentQuestionIndex === activeQuizQuestions.length - 1 
+                ? 'Selesaikan Kuis <i class="fa-solid fa-check-double"></i>' 
+                : 'Lanjut <i class="fa-solid fa-arrow-right"></i>';
+        }
+
+        function selectOption(index) {
+            userAnswers[currentQuestionIndex] = index;
+            const q = activeQuizQuestions[currentQuestionIndex];
+            const isCorrect = index === q.answer;
+
+            if (isCorrect) sound.correct();
+            else sound.wrong();
+
+            renderQuestion();
+        }
+
+        function showQuestionFeedback(isCorrect, explanation) {
+            const feedback = document.getElementById('quiz-feedback');
+            const icon = document.getElementById('feedback-icon');
+            const text = document.getElementById('feedback-text');
+
+            feedback.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-900', 'bg-rose-100', 'text-rose-900');
+            
+            if (isCorrect) {
+                feedback.classList.add('bg-emerald-100', 'text-emerald-900');
+                icon.className = 'fa-solid fa-circle-check text-emerald-600 text-xl';
+                text.innerText = `Benar sekali! ${explanation}`;
+            } else {
+                feedback.classList.add('bg-rose-100', 'text-rose-900');
+                icon.className = 'fa-solid fa-circle-xmark text-rose-600 text-xl';
+                text.innerText = `Kurang tepat. ${explanation}`;
+            }
+        }
+
+        function nextQuestion() {
+            sound.click();
+            if (currentQuestionIndex < activeQuizQuestions.length - 1) {
+                currentQuestionIndex++;
+                renderQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function prevQuestion() {
+            sound.click();
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                renderQuestion();
+            }
+        }
+
+        function finishQuiz() {
+            let correctCount = 0;
+            userAnswers.forEach((ans, idx) => {
+                if (ans === activeQuizQuestions[idx].answer) {
+                    correctCount++;
+                }
+            });
+
+            // Calculate percentage score (0-100)
+            quizScore = Math.round((correctCount / activeQuizQuestions.length) * 100);
+
+            document.getElementById('quiz-container').classList.add('hidden');
+            document.getElementById('quiz-result').classList.remove('hidden');
+            document.getElementById('final-score').innerText = quizScore;
+            document.getElementById('cert-score-badge').innerText = `Skor: ${quizScore} / 100`;
+
+            // Give star reward
+            totalStars += quizScore;
+            localStorage.setItem('fikih_stars', totalStars);
+            document.getElementById('star-count').innerText = `${totalStars} Bintang`;
+
+            let msg = "Hebat! Kamu paham betul materi Fikih ini!";
+            if (quizScore === 100) msg = "MasyhaAllah! Skor Sempurna! Kamu Bintang Fikih!";
+            else if (quizScore < 70) msg = "Bagus! Ulangi modul belajar lagi yuk agar skormu lebih maksimal!";
+            document.getElementById('score-message').innerText = msg;
+
+            sound.fanfare();
+            confetti({ particleCount: 120, spread: 80, origin: { y: 0.5 } });
+        }
+
+        function restartQuiz() {
+            sound.click();
+            userAnswers = new Array(activeQuizQuestions.length).fill(null);
+            currentQuestionIndex = 0;
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('quiz-container').classList.remove('hidden');
+            renderQuestion();
+        }
+
+        // Certificate Modal
+        function openCertificateModal() {
+            sound.click();
+            document.getElementById('cert-date').innerText = new Date().toLocaleDateString('id-ID', { year: 'numeric', month: 'long', day: 'numeric' });
+            document.getElementById('cert-modal').classList.remove('hidden');
+        }
+
+        function closeCertificateModal() {
+            sound.click();
+            document.getElementById('cert-modal').classList.add('hidden');
+        }
+
+        function printCertificate() {
+            const name = document.getElementById('student-name-input').value.trim() || 'Siswa Sholeh';
+            const date = document.getElementById('cert-date').innerText;
+            
+            // Trigger window print dialog
+            window.print();
+        }
+
+        // Initialize App on window load
+        window.onload = function() {
+            buildActiveQuizQuestions('all');
+            renderQuestion();
+        };
+    </script>
+</body>
+</html>
